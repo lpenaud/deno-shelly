@@ -1,20 +1,9 @@
-import { someUndefined } from "./utils.ts";
+import { isRequired } from "./utils.ts";
 import { PlugShellyClient } from "./shelly/index.ts";
 
 async function main(): Promise<number> {
-  const {
-    SHELLY_IP: ip,
-    SHELLY_USER: user,
-    SHELLY_PASS: password,
-  } = Deno.env.toObject();
-  if (someUndefined(ip, user, password)) {
-    console.error(`Missing one of required env variable
-  - SHELLY_IP: ${ip}
-  - SHELLY_USER: ${user}
-  - SHELLY_PASS: ${password}
-`);
-    return 1;
-  }
+  const [ip, user, password] = ["SHELLY_IP", "SHELLY_USER", "SHELLY_PASS"]
+    .map(name => isRequired(Deno.env.get(name), name));
   const client = new PlugShellyClient({ ip, user, password });
   console.log(await client.getStatus());
   mainloop:
