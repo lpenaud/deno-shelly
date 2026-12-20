@@ -1,6 +1,8 @@
 # deno-shelly
 
-Deno script to interact with Shelly devices
+Deno script to interact with Shelly devices.
+
+On the first connexion to the plug the IP address is [192.168.33.1](http://192.168.33.1/).
 
 ## Shelly docs
 
